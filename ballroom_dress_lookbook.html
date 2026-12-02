@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>女舞衣典藏菜單｜Ballroom Dress Lookbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Noto Serif TC, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            hairline: '#E8E3DC',
+            charcoal: '#1C1A19',
+            warmgray: '#78716C',
+            champagne: '#B89768',
+            champagneLight: '#F4EFE6',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
+            serifTC: ['"Noto Serif TC"', 'serif'],
+            sansTC: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 10px 30px -10px rgba(28, 26, 25, 0.08)',
+            editorialHover: '0 18px 40px -12px rgba(28, 26, 25, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1A19;
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle shimmer texture for sequin (亮片) items */
+    .texture-sequin {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.45) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+
+    /* Subtle vertical fringe texture for tassel (流蘇) items */
+    .texture-fringe {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.14) 0px,
+        rgba(255, 255, 255, 0.14) 1px,
+        transparent 1px,
+        transparent 7px
+      );
+    }
+
+    /* Subtle lace/floral texture */
+    .texture-lace {
+      background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.18) 2px, transparent 2.5px);
+      background-size: 22px 22px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B89768;
+    }
+
+    /* Hide scrollbar for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-champagne/20 selection:text-charcoal">
+
+  <!-- Dismissible Local Folder Notice Banner (Shown automatically if local resources/ images fail to load) -->
+  <div id="localFolderBanner" class="hidden bg-charcoal text-ivory text-xs sm:text-sm border-b border-champagne/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="shrink-0 w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+        <p class="leading-snug">
+          將此 HTML 檔下載後放進解壓縮後的「<strong class="text-champagne font-medium">舞衣資產</strong>」資料夾（與 <code class="px-1.5 py-0.5 rounded bg-white/10 text-champagne text-[11px]">resources</code> 資料夾同層），打開即可自動顯示全部 44 張實穿照。
+        </p>
+      </div>
+      <button onclick="dismissLocalBanner()" class="shrink-0 p-1 rounded-full hover:bg-white/10 text-ivory/70 hover:text-white transition-colors" aria-label="關閉提示">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Editorial Bar -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-hairline sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-champagne"></span>
+        <span class="font-display tracking-[0.2em] text-sm sm:text-base font-semibold text-charcoal uppercase">
+          Ballroom Dress Lookbook
+        </span>
+        <span class="hidden sm:inline-block text-hairline">|</span>
+        <span class="hidden sm:inline-block text-xs tracking-widest text-warmgray font-serifTC">
+          女舞衣典藏菜單
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- View Mode Toggle (Desktop) -->
+        <div class="hidden md:flex items-center bg-ivory border border-hairline rounded-full p-1">
+          <button id="btnViewGridTop" onclick="setViewMode('grid')" class="px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 bg-white text-charcoal shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            畫廊
+          </button>
+          <button id="btnViewListTop" onclick="setViewMode('list')" class="px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 text-warmgray hover:text-charcoal">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            清單
+          </button>
+        </div>
+
+        <!-- Wishlist Button -->
+        <button onclick="openWishlistDrawer()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-hairline bg-white hover:border-champagne transition-all text-xs sm:text-sm font-medium text-charcoal shadow-sm">
+          <svg class="w-4 h-4 text-champagne" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>試穿清單</span>
+          <span id="wishlistBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-semibold rounded-full bg-charcoal text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section class="relative overflow-hidden border-b border-hairline bg-gradient-to-b from-white via-ivory to-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="max-w-3xl">
+        <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-champagne font-medium mb-3">
+          Curated Dancewear Archive &bull; Collection C01 – C32
+        </p>
+        <h1 class="font-serifTC text-3xl sm:text-5xl font-semibold text-charcoal tracking-tight leading-tight">
+          女舞衣典藏菜單
+          <span class="block font-display italic text-xl sm:text-2xl font-normal text-champagne mt-2 tracking-wider">
+            Ballroom Dress Lookbook
+          </span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-warmgray leading-relaxed max-w-2xl">
+          完整收錄 32 件女舞衣與 44 張實穿照。滑鼠移入多圖款式即可預覽正反面，點擊卡片可放大檢視細節與備註，並將心儀款式加入試穿清單一鍵複製預約。
+        </p>
+      </div>
+
+      <!-- Summary Metrics Bar -->
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white border border-hairline rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-editorial">
+          <span class="text-xs tracking-wider text-warmgray">典藏總件數</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statTotal" class="font-display text-3xl font-semibold text-charcoal">32</span>
+            <span class="text-xs text-warmgray">件</span>
+          </div>
+        </div>
+        <div class="bg-white border border-hairline rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-editorial">
+          <span class="text-xs tracking-wider text-warmgray">已收錄實穿照</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statWithPhotos" class="font-display text-3xl font-semibold text-champagne">24</span>
+            <span class="text-xs text-warmgray">件 (44 張)</span>
+          </div>
+        </div>
+        <div class="bg-white border border-hairline rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-editorial">
+          <span class="text-xs tracking-wider text-warmgray">目前可借用</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statAvailable" class="font-display text-3xl font-semibold text-emerald-700">26</span>
+            <span class="text-xs text-warmgray">件</span>
+          </div>
+        </div>
+        <div class="bg-white border border-hairline rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-editorial">
+          <span class="text-xs tracking-wider text-warmgray">目前借出中</span>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="statBorrowed" class="font-display text-3xl font-semibold text-amber-700">6</span>
+            <span class="text-xs text-warmgray">件</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Filter & Search Bar -->
+  <section class="sticky top-16 z-20 bg-ivory/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+      <!-- Row 1: Search + Availability + Mobile View Toggle -->
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-warmgray absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜尋編號 (如 C01)、款式、備註或借用人姓名..."
+            class="w-full pl-11 pr-10 py-2.5 bg-white border border-hairline rounded-full text-sm text-charcoal placeholder:text-warmgray/70 focus:outline-none focus:border-champagne focus:ring-2 focus:ring-champagne/15 transition-all"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-warmgray hover:text-charcoal p-1" aria-label="清除搜尋">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end gap-2">
+          <!-- Availability Segmented Control -->
+          <div class="inline-flex items-center bg-white border border-hairline rounded-full p-1 shadow-sm">
+            <button data-avail="all" onclick="setAvailability('all')" class="avail-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-charcoal text-white">
+              全部
+            </button>
+            <button data-avail="available" onclick="setAvailability('available')" class="avail-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-warmgray hover:text-charcoal">
+              可借用
+            </button>
+            <button data-avail="borrowed" onclick="setAvailability('borrowed')" class="avail-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-warmgray hover:text-charcoal">
+              已借出
+            </button>
+          </div>
+
+          <!-- Mobile View Toggle -->
+          <div class="flex md:hidden items-center bg-white border border-hairline rounded-full p-1">
+            <button id="btnViewGridMob" onclick="setViewMode('grid')" class="p-1.5 rounded-full bg-charcoal text-white" aria-label="畫廊模式">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </button>
+            <button id="btnViewListMob" onclick="setViewMode('list')" class="p-1.5 rounded-full text-warmgray" aria-label="清單模式">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Color Swatches & Style Filter Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 pt-1">
+        <!-- Color Family Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <span class="text-[11px] uppercase tracking-widest text-warmgray mr-1 shrink-0">色系</span>
+          <button data-color="all" onclick="setColorFilter('all')" class="color-pill shrink-0 px-3 py-1 rounded-full text-xs border transition-all bg-charcoal text-white border-charcoal">
+            全部
+          </button>
+          <button data-color="紅/桃紅" onclick="setColorFilter('紅/桃紅')" class="color-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-charcoal hover:border-champagne transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-rose-600 to-pink-500"></span>
+            紅/酒紅/桃紅
+          </button>
+          <button data-color="黑/深灰" onclick="setColorFilter('黑/深灰')" class="color-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-charcoal hover:border-champagne transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-neutral-900 to-neutral-600"></span>
+            黑/深灰
+          </button>
+          <button data-color="白/灰/膚" onclick="setColorFilter('白/灰/膚')" class="color-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-charcoal hover:border-champagne transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-stone-100 to-amber-100 border border-stone-300"></span>
+            白/灰/膚
+          </button>
+          <button data-color="藍/紫" onclick="setColorFilter('藍/紫')" class="color-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-charcoal hover:border-champagne transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-blue-700 to-purple-700"></span>
+            藍/紫
+          </button>
+          <button data-color="金/黃" onclick="setColorFilter('金/黃')" class="color-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-charcoal hover:border-champagne transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-amber-300 to-yellow-600"></span>
+            金/玫瑰金/黃
+          </button>
+        </div>
+
+        <div class="hidden lg:block h-4 w-px bg-hairline mx-1"></div>
+
+        <!-- Style & Feature Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <span class="text-[11px] uppercase tracking-widest text-warmgray mr-1 shrink-0">特色</span>
+          <button data-style="有實穿照" onclick="toggleStyleFilter('有實穿照')" class="style-pill shrink-0 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-warmgray hover:text-charcoal hover:border-champagne transition-all">
+            📷 有實穿照
+          </button>
+          <button data-style="亮片" onclick="toggleStyleFilter('亮片')" class="style-pill shrink-0 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-warmgray hover:text-charcoal hover:border-champagne transition-all">
+            ✦ 亮片
+          </button>
+          <button data-style="流蘇" onclick="toggleStyleFilter('流蘇')" class="style-pill shrink-0 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-warmgray hover:text-charcoal hover:border-champagne transition-all">
+            流蘇
+          </button>
+          <button data-style="含胸墊" onclick="toggleStyleFilter('含胸墊')" class="style-pill shrink-0 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-warmgray hover:text-charcoal hover:border-champagne transition-all">
+            含胸墊
+          </button>
+          <button data-style="露背/單肩" onclick="toggleStyleFilter('露背/單肩')" class="style-pill shrink-0 px-3 py-1 rounded-full text-xs border border-hairline bg-white text-warmgray hover:text-charcoal hover:border-champagne transition-all">
+            露背/單肩
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Result Count & Reset -->
+    <div class="flex items-center justify-between mb-6">
+      <p class="text-xs sm:text-sm text-warmgray">
+        顯示 <span id="resultCount" class="font-semibold text-charcoal">32</span> 件舞衣
+      </p>
+      <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden text-xs text-champagne hover:underline font-medium">
+        重設所有篩選條件
+      </button>
+    </div>
+
+    <!-- Lookbook Grid View -->
+    <div id="gridView" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- Compact Table List View -->
+    <div id="listView" class="hidden bg-white border border-hairline rounded-2xl overflow-hidden shadow-editorial">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-hairline bg-ivory/70 text-[11px] uppercase tracking-wider text-warmgray">
+              <th class="py-3.5 px-4 font-medium">編號</th>
+              <th class="py-3.5 px-4 font-medium">舞衣款式</th>
+              <th class="py-3.5 px-4 font-medium">色系</th>
+              <th class="py-3.5 px-4 font-medium">借用狀態</th>
+              <th class="py-3.5 px-4 font-medium">備註</th>
+              <th class="py-3.5 px-4 font-medium">實穿照</th>
+              <th class="py-3.5 px-4 font-medium text-right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="listTableBody" class="divide-y divide-hairline text-sm">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-20 text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-champagneLight flex items-center justify-center text-champagne mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      </div>
+      <h3 class="font-serifTC text-lg font-semibold text-charcoal">找不到符合條件的舞衣</h3>
+      <p class="text-sm text-warmgray mt-1">請嘗試調整搜尋關鍵字或放寬篩選條件。</p>
+      <button onclick="resetAllFilters()" class="mt-5 px-5 py-2 rounded-full bg-charcoal text-white text-xs font-medium hover:bg-charcoal/90 transition-all">
+        顯示全部 32 件舞衣
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmgray">
+      <div class="flex items-center gap-2">
+        <span class="font-display tracking-[0.2em] text-charcoal font-semibold uppercase">Ballroom Dress Lookbook</span>
+        <span>&bull;</span>
+        <span>女舞衣典藏菜單</span>
+      </div>
+      <p>點擊任一舞衣卡片可切換正反面實穿照、放大檢視，或本機上傳替換預覽照。</p>
+    </div>
+  </footer>
+
+  <!-- Hidden File Input for Local Photo Override -->
+  <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+
+  <!-- Dress Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <!-- Backdrop -->
+    <div onclick="closeDetailModal()" class="absolute inset-0 bg-charcoal/55 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Content -->
+    <div class="relative bg-white w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-hairline grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-charcoal shadow-md flex items-center justify-center transition-all" aria-label="關閉">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Left: Visual / Multi-Photo Gallery -->
+      <div class="md:col-span-5 flex flex-col bg-ivory border-b md:border-b-0 md:border-r border-hairline">
+        <div id="modalVisualContainer" class="relative flex-1 min-h-[300px] sm:min-h-[360px] md:min-h-[400px] flex items-center justify-center overflow-hidden">
+          <!-- Rendered dynamically -->
+        </div>
+        <!-- Thumbnail Strip (Only shown if multiple photos exist) -->
+        <div id="modalThumbnails" class="hidden p-3 bg-white border-t border-hairline flex items-center justify-center gap-2.5">
+          <!-- Thumbnails injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Right: Details -->
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modalCode" class="font-display text-sm tracking-widest font-semibold text-champagne bg-champagneLight px-3 py-1 rounded-full">C01</span>
+            <span id="modalStatusBadge" class="text-xs font-medium px-3 py-1 rounded-full"></span>
+            <span id="modalPhotoBadge" class="text-xs px-2.5 py-1 rounded-full border"></span>
+          </div>
+
+          <h2 id="modalName" class="mt-4 font-serifTC text-2xl sm:text-3xl font-semibold text-charcoal leading-snug"></h2>
+
+          <div class="mt-5 space-y-4 text-sm">
+            <!-- Color Family -->
+            <div class="flex items-center justify-between py-2.5 border-b border-hairline">
+              <span class="text-warmgray">所屬色系</span>
+              <span id="modalColor" class="font-medium text-charcoal"></span>
+            </div>
+
+            <!-- Borrower Info -->
+            <div class="flex items-center justify-between py-2.5 border-b border-hairline">
+              <span class="text-warmgray">借用情況</span>
+              <span id="modalBorrower" class="font-medium text-charcoal"></span>
+            </div>
+
+            <!-- Notes / Reminders -->
+            <div class="pt-1">
+              <span class="text-xs uppercase tracking-widest text-warmgray block mb-2">備註與注意事項</span>
+              <div id="modalNoteBox" class="p-3.5 rounded-2xl bg-ivory border border-hairline text-charcoal leading-relaxed">
+                <!-- Dynamic note with clickable code refs -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-7 pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
+          <button id="modalWishlistBtn" onclick="toggleWishlistFromModal()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-all border">
+            <!-- Dynamic text -->
+          </button>
+          <button onclick="triggerPhotoUploadFromModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-ivory hover:bg-champagneLight text-charcoal border border-hairline transition-all">
+            <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            替換預覽照
+          </button>
+          <button id="modalRemovePhotoBtn" onclick="removePhotoFromModal()" class="hidden text-xs text-warmgray hover:text-rose-600 underline px-2 py-1">
+            還原原圖
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox Overlay -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-charcoal/92 backdrop-blur-md p-4">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all" aria-label="關閉放大檢視">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <button id="lightboxPrevBtn" onclick="navigateLightbox(-1)" class="hidden absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all" aria-label="上一張">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <div class="max-w-4xl max-h-[88vh] flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="放大檢視" class="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl" />
+      <p id="lightboxCaption" class="mt-3 text-xs sm:text-sm text-ivory/80 tracking-wide font-serifTC"></p>
+    </div>
+
+    <button id="lightboxNextBtn" onclick="navigateLightbox(1)" class="hidden absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all" aria-label="下一張">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Fitting Wishlist Slide-Over Drawer -->
+  <div id="wishlistDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeWishlistDrawer()" class="absolute inset-0 bg-charcoal/40 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col border-l border-hairline">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-serifTC text-lg font-semibold text-charcoal">試穿清單</h3>
+          <p class="text-xs text-warmgray mt-0.5">挑選想試穿的舞衣，一鍵複製貼到 LINE 群組</p>
+        </div>
+        <button onclick="closeWishlistDrawer()" class="p-2 rounded-full hover:bg-ivory text-warmgray hover:text-charcoal transition-all" aria-label="關閉抽屜">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-3">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-hairline bg-ivory/70 space-y-3">
+        <button id="copyWishlistBtn" onclick="copyWishlistToClipboard()" class="w-full py-3 px-4 rounded-full bg-charcoal hover:bg-charcoal/90 text-white text-sm font-medium flex items-center justify-center gap-2 transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+          <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          一鍵複製試穿清單
+        </button>
+        <button id="clearWishlistBtn" onclick="clearWishlist()" class="w-full py-2 text-xs text-warmgray hover:text-rose-600 transition-all">
+          清空清單
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-charcoal text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-champagne"></span>
+      <span id="toastMessage">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATASET (32 Dresses + 44 Mapped Real Photos)
+    // =========================================================================
+    const DRESSES = [
+      { code: 'C01', name: '金色亮片流蘇洋裝', note: '含手套、脖圍', borrower: '', photoStatus: '已歸位', colorFamily: '金/黃', photos: ['resources/image_1001_0.jpg', 'resources/image_1001_1.jpg'] },
+      { code: 'C02', name: '紅色細肩帶長洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '紅/桃紅', photos: ['resources/image_1001_13.jpg'] },
+      { code: 'C03', name: '深紫垂袖洋裝', note: '', borrower: '', photoStatus: '待確認', colorFamily: '藍/紫', photos: ['resources/image_1001_42.jpg', 'resources/image_1001_43.jpg'] },
+      { code: 'C04', name: '桃紅亮片露背洋裝', note: '含胸墊、亮片掉落風險', borrower: '', photoStatus: '已歸位', colorFamily: '紅/桃紅', photos: ['resources/image_1001_2.jpg', 'resources/image_1001_3.jpg'] },
+      { code: 'C05', name: '藍色亮片露背洋裝', note: '含2層胸墊', borrower: '', photoStatus: '已歸位', colorFamily: '藍/紫', photos: ['resources/image_1001_4.jpg', 'resources/image_1001_5.jpg'] },
+      { code: 'C06', name: '白色碎花洋裝', note: '較小', borrower: '', photoStatus: '未上傳', colorFamily: '白/灰/膚', photos: [] },
+      { code: 'C07', name: '白色短版洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '白/灰/膚', photos: ['resources/image_1001_6.jpg', 'resources/image_1001_7.jpg'] },
+      { code: 'C08', name: '黑底白絲碎花洋裝', note: '較小', borrower: '', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_8.jpg'] },
+      { code: 'C09', name: '黃色"上衣"', note: '', borrower: '', photoStatus: '未上傳', colorFamily: '金/黃', photos: [] },
+      { code: 'C10', name: '灰色綁帶洋裝', note: '含薄胸墊', borrower: '', photoStatus: '已歸位', colorFamily: '白/灰/膚', photos: ['resources/image_1001_9.jpg', 'resources/image_1001_10.jpg'] },
+      { code: 'C11', name: '黑色流蘇單肩洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_11.jpg', 'resources/image_1001_12.jpg'] },
+      { code: 'C12', name: '白色亮片背心洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '白/灰/膚', photos: ['resources/image_1001_14.jpg', 'resources/image_1001_15.jpg'] },
+      { code: 'C13', name: '藍寶石背心洋裝', note: '含胸墊', borrower: '林音伊', photoStatus: '已歸位', colorFamily: '藍/紫', photos: ['resources/image_1001_16.jpg', 'resources/image_1001_17.jpg'] },
+      { code: 'C14', name: '玫瑰金亮片背心洋裝', note: '', borrower: '郭亭君', photoStatus: '已歸位', colorFamily: '金/黃', photos: ['resources/image_1001_18.jpg', 'resources/image_1001_19.jpg'] },
+      { code: 'C15', name: '紅色流蘇背心洋裝', note: '', borrower: '龔子穎', photoStatus: '已歸位', colorFamily: '紅/桃紅', photos: ['resources/image_1001_20.jpg', 'resources/image_1001_22.jpg'] },
+      { code: 'C16', name: '紅色流蘇背心洋裝2', note: '', borrower: '張雅惠', photoStatus: '已歸位', colorFamily: '紅/桃紅', photos: ['resources/image_1001_21.jpg', 'resources/image_1001_23.jpg'] },
+      { code: 'C17', name: '白色亮片背心洋裝2', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '白/灰/膚', photos: ['resources/image_1001_25.jpg', 'resources/image_1001_24.jpg'] },
+      { code: 'C18', name: '紅色束胸上衣', note: '含胸墊、無肩帶', borrower: '', photoStatus: '未上傳', colorFamily: '紅/桃紅', photos: [] },
+      { code: 'C19', name: '紅黑蘿莉上著', note: '', borrower: '', photoStatus: '未上傳', colorFamily: '紅/桃紅', photos: [] },
+      { code: 'C20', name: '深紫流蘇綁帶洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '藍/紫', photos: ['resources/image_1001_26.jpg', 'resources/image_1001_27.jpg'] },
+      { code: 'C21', name: '膚色流蘇背心洋裝', note: '', borrower: '', photoStatus: '未上傳', colorFamily: '白/灰/膚', photos: [] },
+      { code: 'C22', name: '藍白垂袖洋裝', note: 'C03同款', borrower: '', photoStatus: '已歸位', colorFamily: '藍/紫', photos: ['resources/image_1001_39.jpg'] },
+      { code: 'C23', name: '黑色流蘇單肩洋裝2', note: '', borrower: '', photoStatus: '', colorFamily: '黑/深灰', photos: [] },
+      { code: 'C24', name: '黑色雷絲露肚洋裝', note: '', borrower: '龔子穎', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_30.jpg', 'resources/image_1001_31.jpg'] },
+      { code: 'C25', name: '黑底紫流蘇單肩背心洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_28.jpg', 'resources/image_1001_29.jpg'] },
+      { code: 'C26', name: '深灰兩截式洋裝', note: '', borrower: '林品頤', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_32.jpg', 'resources/image_1001_33.jpg'] },
+      { code: 'C27', name: '紅寶石開衩洋裝', note: '含胸墊', borrower: '', photoStatus: '', colorFamily: '紅/桃紅', photos: ['resources/image_1001_34.jpg'] },
+      { code: 'C28', name: '紅黑蘿莉上著2', note: '', borrower: '', photoStatus: '未上傳', colorFamily: '紅/桃紅', photos: [] },
+      { code: 'C29', name: '酒紅不規則長袖洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '紅/桃紅', photos: ['resources/image_1001_35.jpg', 'resources/image_1001_36.jpg'] },
+      { code: 'C30', name: '紅黑蘿莉上著3', note: '', borrower: '', photoStatus: '未上傳', colorFamily: '紅/桃紅', photos: [] },
+      { code: 'C31', name: '黑色細肩洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_37.jpg', 'resources/image_1001_38.jpg'] },
+      { code: 'C32', name: '黑色露背長袖洋裝', note: '', borrower: '', photoStatus: '已歸位', colorFamily: '黑/深灰', photos: ['resources/image_1001_40.jpg', 'resources/image_1001_41.jpg'] },
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const state = {
+      search: '',
+      availability: 'all', // 'all' | 'available' | 'borrowed'
+      color: 'all',
+      styles: new Set(),
+      viewMode: 'grid', // 'grid' | 'list'
+      wishlist: new Set(),
+      customPhotos: {}, // { C01: 'data:image/jpeg;base64,...' }
+      failedPhotoUrls: new Set(), // Tracks missing local resources/ paths
+      bannerDismissed: false,
+      activeModalCode: null,
+      activeModalPhotoIdx: 0,
+      uploadTargetCode: null,
+    };
+
+    function loadPersistedState() {
+      try {
+        const savedWishlist = JSON.parse(localStorage.getItem('atelier_wishlist') || '[]');
+        if (Array.isArray(savedWishlist)) state.wishlist = new Set(savedWishlist);
+        const savedPhotos = JSON.parse(localStorage.getItem('atelier_photos') || '{}');
+        if (savedPhotos && typeof savedPhotos === 'object') state.customPhotos = savedPhotos;
+      } catch (e) {
+        console.warn('Could not load localStorage state:', e);
+      }
+    }
+
+    function saveWishlist() {
+      try {
+        localStorage.setItem('atelier_wishlist', JSON.stringify([...state.wishlist]));
+      } catch (e) {}
+    }
+
+    function savePhotos() {
+      try {
+        localStorage.setItem('atelier_photos', JSON.stringify(state.customPhotos));
+      } catch (e) {
+        showToast('照片已暫存於本次瀏覽（本機空間已滿）');
+      }
+    }
+
+    // Helper: Get active photo list for a dress (custom uploaded photo takes precedence)
+    function getDressPhotos(dress) {
+      if (state.customPhotos[dress.code]) {
+        return [state.customPhotos[dress.code]];
+      }
+      return dress.photos.filter((url) => !state.failedPhotoUrls.has(url));
+    }
+
+    // Graceful degradation handler when local resources/ images are not present
+    window.handlePhotoError = function (imgEl, url) {
+      state.failedPhotoUrls.add(url);
+      imgEl.style.display = 'none';
+      if (!state.bannerDismissed) {
+        document.getElementById('localFolderBanner').classList.remove('hidden');
+      }
+    };
+
+    function dismissLocalBanner() {
+      state.bannerDismissed = true;
+      document.getElementById('localFolderBanner').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. BESPOKE VISUAL PALETTE & SILHOUETTE GENERATOR (Graceful Fallback)
+    // =========================================================================
+    function getDressVisualConfig(dress) {
+      const n = dress.name;
+      let gradient = 'from-stone-200 via-stone-100 to-stone-300';
+      let isDark = false;
+
+      if (n.includes('玫瑰金')) {
+        gradient = 'from-[#D8A79E] via-[#E8C5B8] to-[#B77D72]';
+      } else if (n.includes('金色')) {
+        gradient = 'from-[#D9B86C] via-[#F2DE9B] to-[#A88234]';
+      } else if (n.includes('黃色')) {
+        gradient = 'from-[#F4D06F] via-[#FAE39E] to-[#D9A738]';
+      } else if (n.includes('酒紅')) {
+        gradient = 'from-[#5C1625] via-[#7A1E32] to-[#3B0C16]';
+        isDark = true;
+      } else if (n.includes('桃紅')) {
+        gradient = 'from-[#C2185B] via-[#E91E63] to-[#880E4F]';
+        isDark = true;
+      } else if (n.includes('紅寶石')) {
+        gradient = 'from-[#9B111E] via-[#C41E3A] to-[#630A13]';
+        isDark = true;
+      } else if (n.includes('紅黑')) {
+        gradient = 'from-[#2A1115] via-[#7F1D1D] to-[#171717]';
+        isDark = true;
+      } else if (n.includes('紅色')) {
+        gradient = 'from-[#A91D2A] via-[#CF2B3A] to-[#78121B]';
+        isDark = true;
+      } else if (n.includes('深紫')) {
+        gradient = 'from-[#3B1D5E] via-[#5B2C8A] to-[#230E3B]';
+        isDark = true;
+      } else if (n.includes('藍寶石')) {
+        gradient = 'from-[#0F3460] via-[#1B4F9C] to-[#0A1F3D]';
+        isDark = true;
+      } else if (n.includes('藍白')) {
+        gradient = 'from-[#3B6EA5] via-[#9CC0E7] to-[#E8F1FA]';
+      } else if (n.includes('藍色')) {
+        gradient = 'from-[#1D4E89] via-[#2B6CB0] to-[#123259]';
+        isDark = true;
+      } else if (n.includes('黑底紫')) {
+        gradient = 'from-[#1C1A19] via-[#4C1D95] to-[#171717]';
+        isDark = true;
+      } else if (n.includes('黑底白絲')) {
+        gradient = 'from-[#262626] via-[#404040] to-[#171717]';
+        isDark = true;
+      } else if (n.includes('深灰')) {
+        gradient = 'from-[#3F3F46] via-[#52525B] to-[#27272A]';
+        isDark = true;
+      } else if (n.includes('黑色')) {
+        gradient = 'from-[#292524] via-[#1C1A19] to-[#0C0A09]';
+        isDark = true;
+      } else if (n.includes('灰色')) {
+        gradient = 'from-[#A8A29E] via-[#D6D3D1] to-[#78716C]';
+      } else if (n.includes('膚色')) {
+        gradient = 'from-[#E6CCB2] via-[#F2DFCE] to-[#C9A687]';
+      } else if (n.includes('白色')) {
+        gradient = 'from-[#F7F5F0] via-[#FFFFFF] to-[#E6E0D5]';
+      }
+
+      const textures = [];
+      if (n.includes('亮片')) textures.push('texture-sequin');
+      if (n.includes('流蘇')) textures.push('texture-fringe');
+      if (n.includes('碎花') || n.includes('雷絲')) textures.push('texture-lace');
+
+      let silhouette = 'dress';
+      if (n.includes('上衣') || n.includes('上著')) silhouette = 'top';
+      else if (n.includes('兩截式')) silhouette = 'two-piece';
+      else if (n.includes('長洋裝') || n.includes('長袖')) silhouette = 'long-dress';
+
+      const accentColor = isDark ? 'rgba(255,255,255,0.75)' : 'rgba(28,26,25,0.45)';
+      return { gradient, isDark, textures: textures.join(' '), silhouette, accentColor };
+    }
+
+    function getSilhouetteSVG(type, strokeColor) {
+      if (type === 'top') {
+        return `
+          <svg class="w-24 h-24 opacity-80" viewBox="0 0 100 100" fill="none" stroke="${strokeColor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 24 C36 32 64 32 68 24 L78 34 L70 46 L65 42 L68 74 C56 78 44 78 32 74 L35 42 L30 46 L22 34 Z"/>
+            <path d="M40 30 Q50 38 60 30" stroke-dasharray="2 3"/>
+          </svg>`;
+      }
+      if (type === 'two-piece') {
+        return `
+          <svg class="w-24 h-24 opacity-80" viewBox="0 0 100 100" fill="none" stroke="${strokeColor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M35 20 L40 20 L42 28 Q50 32 58 28 L60 20 L65 20 L68 44 Q50 48 32 44 Z"/>
+            <path d="M34 54 Q50 57 66 54 L76 84 Q50 90 24 84 Z"/>
+          </svg>`;
+      }
+      if (type === 'long-dress') {
+        return `
+          <svg class="w-24 h-24 opacity-80" viewBox="0 0 100 100" fill="none" stroke="${strokeColor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 16 L42 28 Q50 32 58 28 L62 16"/>
+            <path d="M38 22 L34 44 L22 88 Q50 94 78 88 L66 44 L62 22"/>
+            <path d="M35 44 Q50 48 65 44" stroke-dasharray="2 3"/>
+          </svg>`;
+      }
+      return `
+        <svg class="w-24 h-24 opacity-80" viewBox="0 0 100 100" fill="none" stroke="${strokeColor}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M37 18 L41 30 Q50 34 59 30 L63 18"/>
+          <path d="M37 24 L35 46 L24 78 Q50 86 76 78 L65 46 L63 24"/>
+          <path d="M36 46 Q50 50 64 46" stroke-dasharray="2 3"/>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 4. FILTERING LOGIC
+    // =========================================================================
+    function matchesStyleFilter(dress, style) {
+      const combined = `${dress.name} ${dress.note}`;
+      switch (style) {
+        case '有實穿照': return dress.photos.length > 0 || Boolean(state.customPhotos[dress.code]);
+        case '亮片': return combined.includes('亮片');
+        case '流蘇': return combined.includes('流蘇');
+        case '含胸墊': return combined.includes('胸墊');
+        case '露背/單肩': return combined.includes('露背') || combined.includes('單肩');
+        default: return true;
+      }
+    }
+
+    function getFilteredDresses() {
+      const q = state.search.trim().toLowerCase();
+      return DRESSES.filter((d) => {
+        if (q) {
+          const hay = `${d.code} ${d.name} ${d.note} ${d.borrower} ${d.colorFamily}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        const isBorrowed = Boolean(d.borrower);
+        if (state.availability === 'available' && isBorrowed) return false;
+        if (state.availability === 'borrowed' && !isBorrowed) return false;
+        if (state.color !== 'all' && d.colorFamily !== state.color) return false;
+
+        for (const s of state.styles) {
+          if (!matchesStyleFilter(d, s)) return false;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function updateStats() {
+      const total = DRESSES.length;
+      const borrowed = DRESSES.filter((d) => Boolean(d.borrower)).length;
+      const available = total - borrowed;
+      const withPhotos = DRESSES.filter((d) => d.photos.length > 0 || Boolean(state.customPhotos[d.code])).length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statWithPhotos').textContent = withPhotos;
+      document.getElementById('statAvailable').textContent = available;
+      document.getElementById('statBorrowed').textContent = borrowed;
+    }
+
+    function getPhotoBadgeHTML(dress) {
+      if (state.customPhotos[dress.code]) {
+        return `<span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-champagneLight text-champagne border border-champagne/30">自訂實拍</span>`;
+      }
+      if (dress.photos.length > 0) {
+        return `<span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200">${dress.photos.length} 張實穿照</span>`;
+      }
+      if (dress.photoStatus === '未上傳') {
+        return `<span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-stone-50 text-stone-400 border border-stone-200">未上傳照片</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-stone-50 text-stone-400 border border-stone-200">尚無照片</span>`;
+    }
+
+    function renderAll() {
+      const filtered = getFilteredDresses();
+      document.getElementById('resultCount').textContent = filtered.length;
+
+      const hasActiveFilter = state.search.trim() !== '' || state.availability !== 'all' || state.color !== 'all' || state.styles.size > 0;
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasActiveFilter);
+
+      const gridEl = document.getElementById('gridView');
+      const listEl = document.getElementById('listView');
+      const emptyEl = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        gridEl.classList.add('hidden');
+        listEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      if (state.viewMode === 'grid') {
+        gridEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        renderGrid(filtered);
+      } else {
+        gridEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        renderList(filtered);
+      }
+    }
+
+    function renderGrid(items) {
+      const gridEl = document.getElementById('gridView');
+      gridEl.innerHTML = items.map((d) => {
+        const isBorrowed = Boolean(d.borrower);
+        const isWishlisted = state.wishlist.has(d.code);
+        const photos = getDressPhotos(d);
+        const hasMultiple = photos.length > 1;
+        const vis = getDressVisualConfig(d);
+
+        return `
+          <article onclick="openDetailModal('${d.code}')" class="group cursor-pointer bg-white border border-hairline rounded-2xl overflow-hidden shadow-editorial hover:shadow-editorialHover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Visual Header (Silhouette Fallback Underneath + Real Photos Layered Above) -->
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br ${vis.gradient}">
+              <!-- Always-present Graceful Silhouette Fallback -->
+              <div class="absolute inset-0 ${vis.textures}"></div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-6 transition-transform duration-500 group-hover:scale-105">
+                ${getSilhouetteSVG(vis.silhouette, vis.accentColor)}
+                <span class="mt-3 font-display tracking-[0.25em] text-xs uppercase ${vis.isDark ? 'text-white/60' : 'text-charcoal/50'}">
+                  ${d.code}
+                </span>
+              </div>
+
+              <!-- Primary Real Photo -->
+              ${
+                photos[0]
+                  ? `<img
+                      src="${photos[0]}"
+                      alt="${d.name}"
+                      loading="lazy"
+                      onerror="handlePhotoError(this, '${photos[0]}')"
+                      class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ${hasMultiple ? 'group-hover:opacity-0' : 'group-hover:scale-105'}"
+                    />`
+                  : ''
+              }
+
+              <!-- Secondary Hover Real Photo (Crossfade) -->
+              ${
+                hasMultiple
+                  ? `<img
+                      src="${photos[1]}"
+                      alt="${d.name} 背面/細節"
+                      loading="lazy"
+                      onerror="handlePhotoError(this, '${photos[1]}')"
+                      class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    />`
+                  : ''
+              }
+
+              <!-- Top Left: Code & Status -->
+              <div class="absolute top-3 left-3 z-10 flex flex-col gap-1.5 items-start">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-display font-semibold tracking-wider bg-white/90 backdrop-blur-sm text-charcoal shadow-sm">
+                  ${d.code}
+                </span>
+                ${
+                  isBorrowed
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-900/85 text-amber-50 backdrop-blur-sm">已借出 · ${d.borrower}</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-900/80 text-emerald-50 backdrop-blur-sm">可借用</span>`
+                }
+              </div>
+
+              <!-- Top Right: Wishlist Button -->
+              <div class="absolute top-3 right-3 z-10 flex flex-col gap-2">
+                <button
+                  onclick="event.stopPropagation(); toggleWishlist('${d.code}')"
+                  class="w-9 h-9 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm shadow-sm flex items-center justify-center transition-all ${isWishlisted ? 'text-rose-500' : 'text-warmgray hover:text-charcoal'}"
+                  aria-label="加入試穿清單"
+                  title="${isWishlisted ? '移出試穿清單' : '加入試穿清單'}"
+                >
+                  <svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Bottom Right: Multi-photo Badge -->
+              ${
+                d.photos.length > 1 && !state.customPhotos[d.code]
+                  ? `<span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-medium bg-charcoal/75 text-white backdrop-blur-sm flex items-center gap-1">
+                      <svg class="w-3 h-3 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                      ${d.photos.length} 張
+                    </span>`
+                  : ''
+              }
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serifTC text-base font-semibold text-charcoal group-hover:text-champagne transition-colors leading-snug">
+                  ${d.name}
+                </h3>
+                ${
+                  d.note
+                    ? `<p class="mt-2 text-xs text-warmgray bg-ivory border border-hairline rounded-lg px-2.5 py-1.5 line-clamp-2">備註：${d.note}</p>`
+                    : `<p class="mt-2 text-xs text-warmgray/60">無特別備註</p>`
+                }
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between gap-2">
+                <span class="text-[11px] text-warmgray">${d.colorFamily}</span>
+                ${getPhotoBadgeHTML(d)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderList(items) {
+      const tbody = document.getElementById('listTableBody');
+      tbody.innerHTML = items.map((d) => {
+        const isBorrowed = Boolean(d.borrower);
+        const isWishlisted = state.wishlist.has(d.code);
+        return `
+          <tr onclick="openDetailModal('${d.code}')" class="hover:bg-ivory/80 cursor-pointer transition-colors">
+            <td class="py-3.5 px-4 font-display font-semibold text-champagne whitespace-nowrap">${d.code}</td>
+            <td class="py-3.5 px-4 font-serifTC font-medium text-charcoal">${d.name}</td>
+            <td class="py-3.5 px-4 text-xs text-warmgray whitespace-nowrap">${d.colorFamily}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              ${
+                isBorrowed
+                  ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">已借出 (${d.borrower})</span>`
+                  : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">可借用</span>`
+              }
+            </td>
+            <td class="py-3.5 px-4 text-xs text-warmgray max-w-[200px] truncate">${d.note || '—'}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${getPhotoBadgeHTML(d)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button
+                onclick="event.stopPropagation(); toggleWishlist('${d.code}')"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                  isWishlisted
+                    ? 'bg-rose-50 text-rose-600 border-rose-200'
+                    : 'bg-white text-warmgray border-hairline hover:border-champagne hover:text-charcoal'
+                }"
+              >
+                ${isWishlisted ? '♥ 已加入' : '♡ 試穿'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. DETAIL MODAL & LIGHTBOX LOGIC
+    // =========================================================================
+    function formatNoteWithLinks(note) {
+      if (!note) return '<span class="text-warmgray">目前無特別備註事項。</span>';
+      return note.replace(/(C\d{2})/g, (match) => {
+        const exists = DRESSES.some((d) => d.code === match);
+        if (!exists) return match;
+        return `<button onclick="openDetailModal('${match}')" class="inline-flex items-center gap-0.5 px-2 py-0.5 mx-0.5 rounded-md bg-champagneLight text-champagne font-semibold hover:bg-champagne hover:text-white transition-all">${match} ↗</button>`;
+      });
+    }
+
+    function openDetailModal(code) {
+      const dress = DRESSES.find((d) => d.code === code);
+      if (!dress) return;
+      state.activeModalCode = code;
+      state.activeModalPhotoIdx = 0;
+
+      renderModalVisuals(dress);
+
+      const isBorrowed = Boolean(dress.borrower);
+      const isWishlisted = state.wishlist.has(code);
+      const hasCustom = Boolean(state.customPhotos[code]);
+
+      document.getElementById('modalCode').textContent = dress.code;
+      document.getElementById('modalName').textContent = dress.name;
+      document.getElementById('modalColor').textContent = dress.colorFamily;
+      document.getElementById('modalBorrower').textContent = isBorrowed ? `目前由 ${dress.borrower} 借用中` : '目前在庫，可預約借用';
+      document.getElementById('modalNoteBox').innerHTML = formatNoteWithLinks(dress.note);
+
+      const statusBadge = document.getElementById('modalStatusBadge');
+      if (isBorrowed) {
+        statusBadge.textContent = '已借出';
+        statusBadge.className = 'text-xs font-medium px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+      } else {
+        statusBadge.textContent = '可借用';
+        statusBadge.className = 'text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+
+      const photoBadge = document.getElementById('modalPhotoBadge');
+      if (hasCustom) {
+        photoBadge.textContent = '已替換預覽照';
+        photoBadge.className = 'text-xs px-2.5 py-1 rounded-full bg-champagneLight text-champagne border border-champagne/30';
+      } else {
+        photoBadge.textContent = dress.photoStatus ? `照片：${dress.photoStatus}` : (dress.photos.length ? `${dress.photos.length} 張實穿照` : '尚無照片');
+        photoBadge.className = 'text-xs px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 border border-stone-200';
+      }
+
+      const wishBtn = document.getElementById('modalWishlistBtn');
+      if (isWishlisted) {
+        wishBtn.innerHTML = '♥ 已在試穿清單中';
+        wishBtn.className = 'flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-all border bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100';
+      } else {
+        wishBtn.innerHTML = '♡ 加入試穿清單';
+        wishBtn.className = 'flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-all border bg-charcoal text-white border-charcoal hover:bg-charcoal/90';
+      }
+
+      document.getElementById('modalRemovePhotoBtn').classList.toggle('hidden', !hasCustom);
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModalVisuals(dress) {
+      const photos = getDressPhotos(dress);
+      const vis = getDressVisualConfig(dress);
+      const visualEl = document.getElementById('modalVisualContainer');
+      const thumbsEl = document.getElementById('modalThumbnails');
+
+      visualEl.className = `relative flex-1 min-h-[300px] sm:min-h-[360px] md:min-h-[400px] flex items-center justify-center overflow-hidden bg-gradient-to-br ${vis.gradient}`;
+
+      const activeUrl = photos[state.activeModalPhotoIdx];
+
+      visualEl.innerHTML = `
+        <div class="absolute inset-0 ${vis.textures}"></div>
+        <div class="relative z-0 flex flex-col items-center justify-center p-8 text-center">
+          ${getSilhouetteSVG(vis.silhouette, vis.accentColor)}
+          <span class="mt-4 font-display tracking-[0.28em] text-sm uppercase ${vis.isDark ? 'text-white/70' : 'text-charcoal/50'}">${dress.code}</span>
+          <span class="mt-1 text-[11px] ${vis.isDark ? 'text-white/50' : 'text-charcoal/40'}">${dress.photos.length ? '放進舞衣資產資料夾即可顯示實穿照' : '尚未收錄實穿照，可點右側上傳預覽'}</span>
+        </div>
+        ${
+          activeUrl
+            ? `<img
+                src="${activeUrl}"
+                alt="${dress.name}"
+                onclick="openLightbox(${state.activeModalPhotoIdx})"
+                onerror="handlePhotoError(this, '${activeUrl}')"
+                class="absolute inset-0 z-10 w-full h-full object-cover cursor-zoom-in transition-opacity duration-300"
+              />
+              <button
+                onclick="openLightbox(${state.activeModalPhotoIdx})"
+                class="absolute bottom-3 right-3 z-20 px-3 py-1.5 rounded-full bg-charcoal/75 hover:bg-charcoal text-white text-[11px] backdrop-blur-sm flex items-center gap-1.5 transition-all"
+              >
+                <svg class="w-3.5 h-3.5 text-champagne" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                放大檢視
+              </button>`
+            : ''
+        }
+      `;
+
+      // Thumbnails if more than 1 valid photo
+      if (photos.length > 1) {
+        thumbsEl.classList.remove('hidden');
+        thumbsEl.innerHTML = photos.map((url, idx) => `
+          <button
+            onclick="selectModalPhoto(${idx})"
+            class="relative w-14 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+              idx === state.activeModalPhotoIdx ? 'border-champagne ring-2 ring-champagne/25' : 'border-transparent opacity-65 hover:opacity-100'
+            }"
+          >
+            <img src="${url}" alt="縮圖 ${idx + 1}" onerror="handlePhotoError(this, '${url}')" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      } else {
+        thumbsEl.classList.add('hidden');
+        thumbsEl.innerHTML = '';
+      }
+    }
+
+    function selectModalPhoto(idx) {
+      const dress = DRESSES.find((d) => d.code === state.activeModalCode);
+      if (!dress) return;
+      state.activeModalPhotoIdx = idx;
+      renderModalVisuals(dress);
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      state.activeModalCode = null;
+    }
+
+    function toggleWishlistFromModal() {
+      if (!state.activeModalCode) return;
+      toggleWishlist(state.activeModalCode);
+      openDetailModal(state.activeModalCode);
+    }
+
+    // Lightbox Functions
+    function openLightbox(idx) {
+      const dress = DRESSES.find((d) => d.code === state.activeModalCode);
+      if (!dress) return;
+      const photos = getDressPhotos(dress);
+      if (!photos[idx]) return;
+
+      state.activeModalPhotoIdx = idx;
+      document.getElementById('lightboxImg').src = photos[idx];
+      document.getElementById('lightboxCaption').textContent = `${dress.code} ${dress.name}（${idx + 1} / ${photos.length}）`;
+
+      const showNav = photos.length > 1;
+      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', !showNav);
+      document.getElementById('lightboxNextBtn').classList.toggle('hidden', !showNav);
+
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function navigateLightbox(dir) {
+      const dress = DRESSES.find((d) => d.code === state.activeModalCode);
+      if (!dress) return;
+      const photos = getDressPhotos(dress);
+      if (photos.length <= 1) return;
+      const nextIdx = (state.activeModalPhotoIdx + dir + photos.length) % photos.length;
+      openLightbox(nextIdx);
+      renderModalVisuals(dress);
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 7. LOCAL PHOTO UPLOAD OVERRIDE
+    // =========================================================================
+    function triggerPhotoUploadFromModal() {
+      if (!state.activeModalCode) return;
+      state.uploadTargetCode = state.activeModalCode;
+      const input = document.getElementById('photoFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    function removePhotoFromModal() {
+      if (!state.activeModalCode) return;
+      delete state.customPhotos[state.activeModalCode];
+      savePhotos();
+      updateStats();
+      renderAll();
+      openDetailModal(state.activeModalCode);
+      showToast('已還原為預設實穿照');
+    }
+
+    document.getElementById('photoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      const code = state.uploadTargetCode;
+      if (!file || !code) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+          state.customPhotos[code] = dataUrl;
+          savePhotos();
+          updateStats();
+          renderAll();
+          if (state.activeModalCode === code) {
+            openDetailModal(code);
+          }
+          showToast(`已替換 ${code} 預覽照`);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================================
+    // 8. WISHLIST DRAWER & COPY TO CLIPBOARD
+    // =========================================================================
+    function toggleWishlist(code) {
+      if (state.wishlist.has(code)) {
+        state.wishlist.delete(code);
+        showToast(`已將 ${code} 移出試穿清單`);
+      } else {
+        state.wishlist.add(code);
+        showToast(`已將 ${code} 加入試穿清單`);
+      }
+      saveWishlist();
+      updateWishlistUI();
+      renderAll();
+    }
+
+    function updateWishlistUI() {
+      const count = state.wishlist.size;
+      document.getElementById('wishlistBadge').textContent = count;
+
+      const container = document.getElementById('wishlistItemsContainer');
+      const copyBtn = document.getElementById('copyWishlistBtn');
+      const clearBtn = document.getElementById('clearWishlistBtn');
+
+      if (count === 0) {
+        copyBtn.disabled = true;
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-12 h-12 rounded-full bg-ivory border border-hairline flex items-center justify-center text-warmgray mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <p class="text-sm font-medium text-charcoal">試穿清單目前是空的</p>
+            <p class="text-xs text-warmgray mt-1">點擊舞衣卡片右上角的愛心即可加入</p>
+          </div>
+        `;
+        return;
+      }
+
+      copyBtn.disabled = false;
+      clearBtn.classList.remove('hidden');
+
+      const selectedDresses = DRESSES.filter((d) => state.wishlist.has(d.code));
+      container.innerHTML = selectedDresses.map((d) => {
+        const isBorrowed = Boolean(d.borrower);
+        return `
+          <div class="p-3.5 rounded-2xl bg-ivory/70 border border-hairline flex items-center justify-between gap-3">
+            <div onclick="closeWishlistDrawer(); openDetailModal('${d.code}')" class="cursor-pointer flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-display text-xs font-semibold text-champagne">${d.code}</span>
+                ${
+                  isBorrowed
+                    ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">已借出 (${d.borrower})</span>`
+                    : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">可借用</span>`
+                }
+              </div>
+              <p class="font-serifTC text-sm font-medium text-charcoal truncate mt-1">${d.name}</p>
+            </div>
+            <button onclick="toggleWishlist('${d.code}')" class="p-2 text-warmgray hover:text-rose-600 transition-colors" aria-label="移除">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWishlistDrawer() {
+      updateWishlistUI();
+      document.getElementById('wishlistDrawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWishlistDrawer() {
+      document.getElementById('wishlistDrawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function clearWishlist() {
+      state.wishlist.clear();
+      saveWishlist();
+      updateWishlistUI();
+      renderAll();
+      showToast('已清空試穿清單');
+    }
+
+    function copyWishlistToClipboard() {
+      const selectedDresses = DRESSES.filter((d) => state.wishlist.has(d.code));
+      if (selectedDresses.length === 0) return;
+
+      const lines = ['我想預約試穿以下舞衣：'];
+      selectedDresses.forEach((d) => {
+        const statusText = d.borrower ? `（目前由 ${d.borrower} 借用中）` : '';
+        lines.push(`- ${d.code} ${d.name}${statusText}`);
+      });
+      const text = lines.join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製試穿清單，可直接貼到 LINE 群組！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 9. FILTER & VIEW CONTROLS
+    // =========================================================================
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      renderAll();
+    });
+
+    function clearSearch() {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderAll();
+    }
+
+    function setAvailability(val) {
+      state.availability = val;
+      document.querySelectorAll('.avail-btn').forEach((btn) => {
+        const active = btn.dataset.avail === val;
+        btn.className = active
+          ? 'avail-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all bg-charcoal text-white'
+          : 'avail-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-warmgray hover:text-charcoal';
+      });
+      renderAll();
+    }
+
+    function setColorFilter(val) {
+      state.color = val;
+      document.querySelectorAll('.color-pill').forEach((btn) => {
+        const active = btn.dataset.color === val;
+        if (active) {
+          btn.classList.add('bg-charcoal', 'text-white', 'border-charcoal');
+          btn.classList.remove('bg-white', 'text-charcoal', 'border-hairline');
+        } else {
+          btn.classList.remove('bg-charcoal', 'text-white', 'border-charcoal');
+          btn.classList.add('bg-white', 'text-charcoal', 'border-hairline');
+        }
+      });
+      renderAll();
+    }
+
+    function toggleStyleFilter(style) {
+      if (state.styles.has(style)) state.styles.delete(style);
+      else state.styles.add(style);
+
+      document.querySelectorAll('.style-pill').forEach((btn) => {
+        const active = state.styles.has(btn.dataset.style);
+        if (active) {
+          btn.classList.add('bg-champagneLight', 'text-charcoal', 'border-champagne', 'font-medium');
+          btn.classList.remove('bg-white', 'text-warmgray', 'border-hairline');
+        } else {
+          btn.classList.remove('bg-champagneLight', 'text-charcoal', 'border-champagne', 'font-medium');
+          btn.classList.add('bg-white', 'text-warmgray', 'border-hairline');
+        }
+      });
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const isGrid = mode === 'grid';
+
+      document.getElementById('btnViewGridTop').className = isGrid
+        ? 'px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 bg-white text-charcoal shadow-sm'
+        : 'px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 text-warmgray hover:text-charcoal';
+      document.getElementById('btnViewListTop').className = !isGrid
+        ? 'px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 bg-white text-charcoal shadow-sm'
+        : 'px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 text-warmgray hover:text-charcoal';
+
+      document.getElementById('btnViewGridMob').className = isGrid ? 'p-1.5 rounded-full bg-charcoal text-white' : 'p-1.5 rounded-full text-warmgray';
+      document.getElementById('btnViewListMob').className = !isGrid ? 'p-1.5 rounded-full bg-charcoal text-white' : 'p-1.5 rounded-full text-warmgray';
+
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      setAvailability('all');
+      setColorFilter('all');
+      state.styles.clear();
+      document.querySelectorAll('.style-pill').forEach((btn) => {
+        btn.classList.remove('bg-champagneLight', 'text-charcoal', 'border-champagne', 'font-medium');
+        btn.classList.add('bg-white', 'text-warmgray', 'border-hairline');
+      });
+      renderAll();
+    }
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+          closeLightbox();
+        } else {
+          closeDetailModal();
+          closeWishlistDrawer();
+        }
+      } else if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+      }
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE
+    // =========================================================================
+    loadPersistedState();
+    updateStats();
+    updateWishlistUI();
+    renderAll();
+  </script>
+</body>
+</html>
